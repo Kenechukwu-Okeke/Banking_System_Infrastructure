@@ -1,0 +1,24 @@
+# Copy to terraform.tfvars and adjust. Every value below is optional except the
+# region; the defaults match the architecture document.
+aws_region   = "us-west-1"
+project_name = "banking"
+
+# Workers: two t3.medium keeps the cost down. Watch memory pressure once Argo CD,
+# cert-manager and the ingress controller are all running.
+node_instance_type = "t3.medium"
+node_desired_size  = 2
+node_min_size      = 2
+node_max_size      = 4
+
+# Restrict the public Kubernetes API endpoint to your own address range.
+# Use "0.0.0.0/0" only for a short-lived demo.
+cluster_endpoint_public_access_cidrs = ["203.0.113.0/32"]
+
+# Shared bucket for state and the generated kubeconfig
+state_bucket     = "banking-system-terraform-structure"
+kubeconfig_s3_key = "kubeconfig/banking-eks.yaml"
+
+# GitHub Actions
+github_repository           = "Kenechukwu-Okeke/Banking_System"
+github_branches             = ["main", "devops"]
+create_github_oidc_provider = false
